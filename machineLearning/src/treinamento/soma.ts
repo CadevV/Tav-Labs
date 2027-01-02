@@ -13,7 +13,7 @@ interface List {
   pesoB: number;
 }
 
-async function treinar(indexModel?: Model, epocas = 1) {
+export async function treinar(indexModel?: Model, epocas = 1) {
   const listaModelos: List[] = await readJson("./src/models/models.json");
 
   const modelFind: List = listaModelos.find(
@@ -28,31 +28,16 @@ async function treinar(indexModel?: Model, epocas = 1) {
   let taxa = 0.01;
   let erro: number;
   const data = await readJson("./src/datasets/dataset.json");
-
+  console.time("treinamento");
   for (let epoca = 0; epoca < epocas; epoca++) {
-    console.clear();
-    console.log();
-    console.log(`Epoca: ${epoca + 1}`);
-
     for (const treino of data) {
       const resultado = treino.a * pesoA + treino.b * pesoB;
 
       erro = treino.result - resultado;
-      if (Math.abs(erro) > 0.001) {
+      if (Math.abs(erro) > 0.00001) {
         pesoA = pesoA + erro * treino.a * taxa;
         pesoB = pesoB + erro * treino.b * taxa;
       }
-
-      console.log();
-      console.log(
-        `Conta Esperada: ${treino.a} + ${treino.b} = ${treino.result}`,
-      );
-      console.log(
-        `Conta: ${treino.a} + ${treino.b} = ${resultado} (Aproximado: ${Math.round(resultado)})`,
-      );
-      console.log(
-        `Estatisticas: Peso A: ${pesoA}, Peso B: ${pesoB}, Erro: ${erro}`,
-      );
     }
   }
   await writeJson("./src/models/models.json", {
@@ -61,4 +46,6 @@ async function treinar(indexModel?: Model, epocas = 1) {
     pesoA: pesoA,
     pesoB: pesoB,
   });
+  console.timeEnd("treinamento");
+  console.log("Terminou");
 }

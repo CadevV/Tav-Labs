@@ -18,7 +18,7 @@ interface List {
 }
 
 export async function prever(model: Model, entrada : Entrada) {
-    const listaModelo : List[] = await readJson("./../machineLearning/src/models/models.json")
+    const listaModelo : List[] = await readJson("./src/models/models.json")
 
     const modelSelect = listaModelo.find((el) => el.name === model.name && el.version === model.version)
 

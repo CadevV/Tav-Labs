@@ -1,3 +1,6 @@
-import { prever } from "./src/interference/prever.js";
+import { prever } from "./src/inference/prever.js";
+import { treinar } from "./src/treinamento/soma.js";
 
-prever({ name: "saltav", version: 0.1 }, { a: 3, b: 8 });
+await treinar({ name: "saltav", version: 0.2 }, 10000000)
+
+await prever({ name: "saltav", version: 0.2 }, { a: 0.1, b: 0.2 });
