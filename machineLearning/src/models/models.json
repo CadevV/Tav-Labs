@@ -1,8 +1,8 @@
 [
-    {
-        "name": "saltav",
-        "version": 0.1,
-        "pesoA": 0.2,
-        "pesoB": 0.5
-    }
+  {
+    "name": "saltav",
+    "version": 0.1,
+    "pesoA": 1.0001318282037248,
+    "pesoB": 0.9998455515712954
+  }
 ]

@@ -1,4 +1,5 @@
 import { readJson } from "./src/utils/readJson.js";
+import { writeJson } from "./src/utils/writeJson.js";
 
 interface Model {
   name: string;
@@ -13,12 +14,14 @@ interface List {
 }
 
 async function treinar(indexModel?: Model, epocas = 1) {
-  const listaModelos : List[] = (await readJson("./src/models/models.json"));
+  const listaModelos: List[] = await readJson("./src/models/models.json");
 
-  const modelFind = listaModelos.find(
-    (el) =>
-      el.name === indexModel?.name && el.version === indexModel?.version,
-  );
+  const modelFind: List = listaModelos.find(
+    (el) => el.name === indexModel?.name && el.version === indexModel?.version,
+  ) ?? { name: "error", version: 0, pesoA: NaN, pesoB: NaN };
+
+  if (!Number.isFinite(modelFind.pesoA) || !Number.isFinite(modelFind.pesoB))
+    return;
 
   let pesoA = modelFind?.pesoA ?? 0.2;
   let pesoB = modelFind?.pesoB ?? 0.5;
@@ -51,7 +54,13 @@ async function treinar(indexModel?: Model, epocas = 1) {
         `Estatisticas: Peso A: ${pesoA}, Peso B: ${pesoB}, Erro: ${erro}`,
       );
     }
+    writeJson("./src/models/models.json", {
+      name: modelFind.name,
+      version: modelFind.version,
+      pesoA: pesoA,
+      pesoB: pesoB,
+    });
   }
 }
 
-treinar({ name: "saltav", version: 0.1 }, 1);
+treinar({ name: "saltav", version: 0.1 }, 1000);
