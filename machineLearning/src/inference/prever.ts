@@ -1,4 +1,5 @@
 import { readJson } from "../utils/readJson.js";
+import path from "node:path";
 
 interface Model {
   name: string;
@@ -17,20 +18,26 @@ interface List {
   pesoB: number;
 }
 
-export async function prever(model: Model, entrada : Entrada) {
-    const listaModelo : List[] = await readJson("./src/models/models.json")
+export async function prever(model: Model, entrada: Entrada) {
+  const caminhoAncora = path.join(import.meta.dirname, "..", "models", "models.json");
 
-    const modelSelect = listaModelo.find((el) => el.name === model.name && el.version === model.version)
+  const listaModelo: List[] = await readJson(
+    caminhoAncora,
+  );
 
-    if(!modelSelect){
-        return false
-    }
+  const modelSelect = listaModelo.find(
+    (el) => el.name === model.name && el.version === model.version,
+  );
 
-    const {a, b} = entrada
+  if (!modelSelect) {
+    return false;
+  }
 
-    const calcular = a * modelSelect.pesoA + b * modelSelect.pesoB
+  const { a, b } = entrada;
 
-    console.log(Number(calcular.toFixed(10)))
+  const calcular = a * modelSelect.pesoA + b * modelSelect.pesoB;
 
-    return Number(calcular.toFixed(10))
+  console.log(Number(calcular.toFixed(10)));
+
+  return Number(calcular.toFixed(10));
 }

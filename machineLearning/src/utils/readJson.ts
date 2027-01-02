@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 
 export async function readJson(caminhoJson: string) {
   try {
-    const cont = await readFile(`./${caminhoJson}`, "utf-8");
+    const cont = await readFile(`${caminhoJson}`, "utf-8");
 
     const dados = JSON.parse(cont);
 
