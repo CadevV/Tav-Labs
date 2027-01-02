@@ -1,9 +1,11 @@
+import HeaderPage from "./components/HeaderPage";
+
 const App = () => {
   return (
     <>
-      <h1>Tav Labs</h1>
+      <HeaderPage />
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;
