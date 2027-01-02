@@ -14,7 +14,10 @@ export async function chat() {
       .map((el) => Number(el))
       .filter((el) => Number.isFinite(el));
 
-    if (numeros.length !== 2) continue;
+    if (numeros.length !== 2) {
+        continuar = true
+        continue
+    }
 
     await prever(
       { name: "saltav", version: 0.4 },
@@ -23,7 +26,7 @@ export async function chat() {
 
     const perguntaContinuar = await input.question("Deseja Continuar? (s/n):")
 
-    continuar = perguntaContinuar.toLowerCase() === "s" ? true : false 
+    continuar = perguntaContinuar.trim().toLowerCase() === "s";
 
   } while (continuar === true);
 }
