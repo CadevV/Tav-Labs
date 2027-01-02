@@ -10,5 +10,17 @@
     "version": 0.2,
     "pesoA": 1.000000354293597,
     "pesoB": 0.9999994415381446
+  },
+  {
+    "name": "saltav",
+    "version": 0.3,
+    "pesoA": 1.000000003059139,
+    "pesoB": 0.9999999951779868
+  },
+  {
+    "name": "saltav",
+    "version": 0.4,
+    "pesoA": 1,
+    "pesoB": 1
   }
 ]

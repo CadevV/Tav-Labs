@@ -34,7 +34,7 @@ export async function treinar(indexModel?: Model, epocas = 1) {
       const resultado = treino.a * pesoA + treino.b * pesoB;
 
       erro = treino.result - resultado;
-      if (Math.abs(erro) > 0.00001) {
+      if (Math.abs(erro) > 0) {
         pesoA = pesoA + erro * treino.a * taxa;
         pesoB = pesoB + erro * treino.b * taxa;
       }

@@ -30,7 +30,7 @@ export async function prever(model: Model, entrada : Entrada) {
 
     const calcular = a * modelSelect.pesoA + b * modelSelect.pesoB
 
-    console.log(calcular)
+    console.log(Number(calcular.toFixed(10)))
 
-    return calcular
+    return Number(calcular.toFixed(10))
 }
